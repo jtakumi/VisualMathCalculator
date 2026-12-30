@@ -4,6 +4,20 @@
 
 **開発状況:** 設計段階（2026-12-27）。以下は実装予定であり、未実装。
 
+## 開発環境のセットアップ
+
+Flutter 3.50.4（Dart 3.14.4）でプロジェクトを生成しています。Flutter SDK と Android SDK、または macOS 上の Xcode を用意し、リポジトリのルートで実行してください。
+
+```sh
+flutter doctor
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+Android のアプリ ID は `com.jtakumi.visual_math_calculator`、iOS の Bundle Identifier は `com.jtakumi.visualMathCalculator` です。公開前に所有する識別子を確認してください。iOS のビルドには macOS と Xcode が必要です。現在の画面はセットアップ確認用で、計算機能は未実装です。
+
 ## MVP
 
 - ニューロン1個の計算: y = f(Σwᵢxᵢ + b)。シグモイド、ReLU、tanhを選べる。
