@@ -52,7 +52,7 @@ class _NeuronInputScreenState extends State<NeuronInputScreen> {
   }
 
   void _calculate() {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!_form.currentState!.validate()) return;
     double read(TextEditingController controller) =>
         double.parse(controller.text.trim());
