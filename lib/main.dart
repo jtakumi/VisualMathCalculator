@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ui/home_screen.dart';
+
 void main() => runApp(const VisualMathCalculatorApp());
 
 class VisualMathCalculatorApp extends StatelessWidget {
@@ -7,25 +9,43 @@ class VisualMathCalculatorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const primary = Color(0xff4137dc);
+    const surface = Color(0xfff5f6fc);
     return MaterialApp(
       title: 'Visual Math Calculator',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.functions, size: 64),
-                SizedBox(height: 16),
-                Text('数式が見える計算アプリ', style: TextStyle(fontSize: 24)),
-                SizedBox(height: 8),
-                Text('計算機能は開発中です'),
-              ],
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: primary).copyWith(
+          primary: primary,
+          surface: surface,
+          onSurface: const Color(0xff181938),
+        ),
+        scaffoldBackgroundColor: surface,
+        appBarTheme: const AppBarThemeData(
+          centerTitle: true,
+          backgroundColor: surface,
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 54),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ),
+        inputDecorationTheme: const InputDecorationThemeData(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
       ),
+      home: const HomeScreen(),
     );
   }
 }

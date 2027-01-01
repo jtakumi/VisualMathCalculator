@@ -2,7 +2,7 @@
 
 数値や行列を入力し、AIのアルゴリズムの計算結果・途中式・図を同時に確認できる学習用の Android / iOS アプリ。
 
-**開発状況:** 設計段階（2026-12-27）。以下は実装予定であり、未実装。
+**開発状況:** Phase 2 のニューロン画面を実装済み。Self-Attention画面は Phase 3 で実装予定です。
 
 ## 開発環境のセットアップ
 
@@ -16,7 +16,11 @@ flutter test
 flutter run
 ```
 
-Android のアプリ ID は `com.jtakumi.visual_math_calculator`、iOS の Bundle Identifier は `com.jtakumi.visualMathCalculator` です。公開前に所有する識別子を確認してください。iOS のビルドには macOS と Xcode が必要です。現在の画面はセットアップ確認用で、計算機能は未実装です。
+Android のアプリ ID は `com.jtakumi.visual_math_calculator`、iOS の Bundle Identifier は `com.jtakumi.visualMathCalculator` です。公開前に所有する識別子を確認してください。iOS のビルドには macOS と Xcode が必要です。
+
+## ニューロンの計算を試す
+
+ホームで「ニューロン」を選び、「例を読み込む」→「計算する」をタップすると、出力 `y = 0.5250` が表示されます。入力と重みは1〜4組で変更できます。「途中計算」で各段階の式と代入結果を、「図」で重みの正負と大きさを確認できます。
 
 ## MVP
 
@@ -80,22 +84,22 @@ Key Dimension（Keyベクトルの次元数）という用語を画面で使用�
 ## 実装ロードマップ
 
 ### Phase 0: 開発環境
-- [ ] Flutterプロジェクトを作成し、Android / iOSのビルドを確認
-- [ ] 数式ライブラリのバージョン・ライセンス・動作を確認
-- [ ] domain / presentation / ui の責務を分離し、test環境を準備
+- [x] Flutterプロジェクトを作成し、Android（デバッグAPK）/ iOS（シミュレーター）のビルドを確認
+- [x] flutter_math_fork 0.7.4（Apache-2.0）の数式描画を確認
+- [x] domain / presentation / ui の責務を分離し、test環境を準備
 
 ### Phase 1: 計算コア（最優先）
-- [ ] Matrix、CalcStep、Calculatorインターフェースを実装
+- [x] Matrix、CalcStep、Calculatorインターフェースを実装
 - [ ] 行列積、転置、スカラー除算、行ごとのsoftmaxを実装
 - [ ] ニューロン（重み付き和、シグモイド・ReLU・tanh）とAttentionの純粋な計算関数を実装
 - [ ] 設計書の数値例、各ステップ、行列の次元、softmaxの行和、数値安定性を単体テスト
 - [ ] 無効な入力（空欄・非有限値・次元不一致・範囲外サイズ）を検証する共通ロジックを作る
 
 ### Phase 2: ニューロン画面
-- [ ] ホーム、数値入力、活性化関数選択、例の読み込み
-- [ ] 結果画面の式・途中計算・図タブと共通CalcStep表示
-- [ ] 重みの太さ・色を使った図の実装
-- [ ] 入力エラー、表示丸め、オフライン動作を検証
+- [x] ホーム、数値入力、活性化関数選択、例の読み込み
+- [x] 結果画面の式・途中計算・図タブと共通CalcStep表示
+- [x] 重みの太さ・色を使った図の実装
+- [x] 入力エラー、表示丸め、オフライン動作を検証
 
 ### Phase 3: Self-Attention画面
 - [ ] Q・K・Vの行列入力、サイズ変更、例の読み込み
